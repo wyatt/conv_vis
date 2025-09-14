@@ -1,13 +1,114 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Parcel Vanilla App</title>
-    <link rel="stylesheet" href="style.css">
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"
+    />
+    <title>Convolution Visualizer</title>
+    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <h1>Parcel Vanilla App</h1>
-    <p>Edit <code>src/index.html</code> to get started!</p>
+    <canvas id="canvas" style="width: 100%; height: 100%"></canvas>
+    <button id="toggle-config" class="config-toggle">Hide Config</button>
+    <div id="controls" style="resize: both; overflow: auto">
+      <h3 style="margin: 0">Convolution Visualizer</h3>
+      <p style="max-width: 600px">
+        Use JavaScript to define functions and see the discrete time
+        convolution. This is a very scrappy, buggy tool, but it has proved
+        helpful Furthermore, the convolution is not mathematically correct, it
+        is just a numerical approximation. Code is on Github:
+        <a href="https://github.com/wyatt/conv_vis" style="color: #007bff"
+          >https://github.com/wyatt/conv_vis</a
+        >
+      </p>
+      <p>
+        Made by
+        <a href="https://www.wyattsell.com" style="color: #007bff"
+          >Wyatt Sell</a
+        >
+      </p>
+      <div class="function-help">
+        <strong>Built-in functions:</strong><br />
+        • <code>u(x)</code> - Unit step function<br />
+        • <code>impulse(x, center_x?)</code> - Dirac impulse centeredat
+        center_x<br />
+        • <code>rect(x, width?, center_x?)</code> - Rectangle function centered
+        at center_x with width<br />
+        • <code>Math.sin(x)</code>, <code>Math.cos(x)</code>,
+        <code>Math.exp(x)</code>, etc.
+      </div>
+      <div class="function-help">
+        <strong>Examples:</strong><br />
+
+        <code>x => Math.sin(x) * u(x)</code> - Sine wave for x≥0<br />
+
+        <!-- prettier-ignore -->
+        <code style="white-space: pre-wrap"
+          >x => &lbrace; 
+  if (Math.abs(x) &lt; 3) { 
+    return 1; 
+  } else { 
+    return 0; 
+  }
+&rbrace;</code>
+        - JavaScript syntax for a piecewise function
+      </div>
+      <div class="function-input">
+        <div class="function-header">
+          <label for="function-f">f(x) =</label>
+          <input type="color" id="color-f" value="#0000ff" />
+          <input type="checkbox" id="show-f" checked />
+          <label for="show-f">Show</label>
+        </div>
+        <textarea
+          id="function-f"
+          placeholder="Enter JavaScript function (e.g., x => x * x)"
+        ></textarea>
+      </div>
+      <div class="function-input">
+        <div class="function-header">
+          <label for="function-g">g(x) =</label>
+          <input type="color" id="color-g" value="#ff0000" />
+          <input type="checkbox" id="show-g" checked />
+          <label for="show-g">Show</label>
+        </div>
+        <textarea
+          id="function-g"
+          placeholder="Enter JavaScript function (e.g., x => Math.sin(x))"
+        ></textarea>
+      </div>
+      <div class="function-input">
+        <div class="function-header">
+          <label for="function-h">h(x) =</label>
+          <input type="color" id="color-h" value="#800080" />
+          <input type="checkbox" id="show-h" />
+          <label for="show-h">Show</label>
+        </div>
+        <textarea
+          id="function-h"
+          placeholder="Enter JavaScript function (e.g., x => Math.cos(x))"
+        ></textarea>
+      </div>
+
+      <div class="convolution-controls">
+        <label for="convolution-select">Convolution:</label>
+        <select id="convolution-select">
+          <option value="f*g">f * g</option>
+          <option value="f*h">f * h</option>
+          <option value="g*h">g * h</option>
+        </select>
+        <button
+          id="show-convolution"
+          style="background-color: #28a745; color: white; cursor: pointer"
+        >
+          Show Convolution
+        </button>
+      </div>
+
+      <button id="plot">Plot Functions</button>
+    </div>
+    <script src="main.ts" type="module"></script>
   </body>
 </html>
